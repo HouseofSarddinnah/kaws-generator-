@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Advanced Family & KAWS Edgy Prompt Generator 2025</title>
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Comic Sans MS', 'Segoe UI', Calibri, sans-serif; 
+      background: linear-gradient(120deg, #ece9fa, #b9ffe6); 
+      padding: 30px 0; 
+      color: #2c365a;
+    }
+    #controls { 
+      background: rgba(255,255,255,0.97); 
+      border-radius: 22px; 
+      box-shadow: 0 5px 24px rgba(70,60,122,0.10); 
+      max-width: 1100px; 
+      width: 98%; 
+      margin: auto; 
+      display: flex; 
+      flex-wrap: wrap; 
+      gap: 30px 38px; 
+      align-items: flex-start; 
+      padding: 40px 3vw 28px;
+    } 
+    .dropdown-container {
+      display: flex;
+      flex-direction: column;
+      min-width: 220px;
+    }
+    .dropdown-header {
+      font-weight: bold;
+      background: linear-gradient(45deg, #6b73ff, #9c27b0);
+      color: white;
+      padding: 12px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+      margin-bottom: 8px;
+    }
+    .dropdown-header:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(107, 115, 255, 0.3);
+    }
+    .dropdown-arrow {
+      transition: transform 0.3s ease;
+      font-size: 14px;
+    }
+    .dropdown-arrow.expanded {
+      transform: rotate(180deg);
+    }
+    .dropdown-content {
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.3s ease;
+      max-height: 0;
+      opacity: 0;
+    }
+    .dropdown-content.expanded {
+      max-height: 200px;
+      opacity: 1;
+    }
+    label { 
+      font-weight: bold; 
+      margin-bottom: 2px;
+      display: none;
+    }
+    select, input[type="text"] { 
+      font-size: 16px; 
+      padding: 8px 12px; 
+      width: 100%; 
+      border-radius: 8px; 
+      border: 2px solid #adc4eb;
+      box-sizing: border-box;
+    }
+    select[multiple] { 
+      height: 120px;
+    }
+    button { 
+      background: linear-gradient(45deg,#527aff,#a4398d); 
+      color: #fff; 
+      font-weight: 700; 
+      border-radius: 18px; 
+      border: none; 
+      font-size: 16px; 
+      padding: 14px 32px; 
+      box-shadow: 0 2px 12px rgba(110,76,131,0.11); 
+      margin-left: 16px; 
+      cursor: pointer;
+    }
+    button:hover {
+      transform: scale(1.045);
+    }
+    #prompt-box {
+      margin: 35px auto 40px auto;
+      background: #fffbe8;
+      box-shadow: 0 4px 21px rgba(79,60,122,0.10);
+      border-radius: 21px;
+      max-width: 1030px;
+      width: 96%;
+      padding: 34px 28px;
+      font-size: 18px;
+      color: #242328;
+      line-height: 1.7;
+    }
+    h2 {
+      margin-bottom: 35px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div style="text-align: center; margin-bottom: 40px;">
+    <div style="background: linear-gradient(45deg, #6b73ff, #9c27b0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 2.5em; font-weight: bold; margin-bottom: 10px;">
+      ⭐ HOUSE OF STAR ⭐
+    </div>
+    <h2 style="margin: 10px 0; color: #2c365a;">Family-Inspired & KAWS Edgy Prompt Generator</h2>
+    <p style="color: #666; font-size: 14px; max-width: 600px; margin: 0 auto;">Professional AI Art Prompt Generator for Collectible Figure Design</p>
+  </div>
+  <div id="controls">
+    <div class="dropdown-container">
+      <div class="dropdown-header" onclick="toggleDropdown(this)">
+        Character Group <span class="dropdown-arrow">▼</span>
+      </div>
+      <div class="dropdown-content">
+        <select id="characterGroup">
+          <option value="">None</option>
+          <option>Solo KAWS Style Figure</option>
+          <option>Family Trio: Dad, Mum, Child</option>
+          <option>School Boys Group</option>
+          <option>School Girls Group</option>
+          <option>KAWS + Compatible Cartoon Mascot Mix</option>
+          <option>Streetwear Duo/Trio Collab Crew</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="dropdown-container">
+      <div class="dropdown-header" onclick="toggleDropdown(this)">
+        KAWS Style Characters <span class="dropdown-arrow">▼</span>
+      </div>
+      <div class="dropdown-content">
+        <select multiple id="kawsCharacters" size="8">
+          <option value="">None</option>
+          <option>KAWS Companion</option>
+          <option>Chum Plush</option>
+          <option>BFF Mini</option>
+          <option>Dissected Toy</option>
+          <option>Pop Mascot Hybrid</option>
+          <option>Sad Companion</option>
+          <option>Holiday Companion</option>
+          <option>Metallic Companion</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="dropdown-container">
+      <div class="dropdown-header" onclick="toggleDropdown(this)">
+        Compatible Cartoons <span class="dropdown-arrow">▼</span>
+      </div>
+      <div class="dropdown-content">
+        <select multiple id="cartoonChars" size="8">
+          <option value="">None</option>
+          <option>Minimal Teddy Bear</option>
+          <option>Bratz Doll Style</option>
+          <option>Chibi Figure</option>
+          <option>Groovy Streetwear Mascot</option>
+          <option>Retro 80's Cartoon Style</option>
+          <option>Urban Manga Mascot</option>
+          <option>Pixel Art Style Figure</option>
+          <option>Kawaii Animal Mascot</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="dropdown-container">
+      <div class="dropdown-header" onclick="toggleDropdown(this)">
+        Themes <span class="dropdown-arrow">▼</span>
+      </div>
+      <div class="dropdown-content">
+        <select multiple id="themes" size="5">
+          <option value="">None</option>
+          <option>Halloween Punk</option>
+          <option>Christmas Classic</option>
+          <option>Valentine Sweet</option>
+          <option>Cyberpunk Neon</option>
+          <option>Vaporwave Pastels</option>
+          <option>Kawaii Cute</option>
+          <option>Streetwise Urban</option>
+          <option>Futuristic Minimalist</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="dropdown-container">
+      <div class="dropdown-header" onclick="toggleDropdown(this)">
+        Colorway <span class="dropdown-arrow">▼</span>
+      </div>
+      <div class="dropdown-content">
+        <select id="colorway">
+          <option value="">None</option>
+          <option>Cherry Red</option>
+          <option>Candy Pink</option>
+          <option>Sky Blue</option>
+          <option>Silver Spectrum</option>
+          <option>Butter Yellow</option>
+          <option>Seafoam Green</option>
+          <option>Classic Matte Black</option>
+          <option>Warm Tan</option>
+          <option>Moody Lilac</option>
+          <option>Periwinkle</option>
+          <option>Mixed Pastel</option>
+          <option>Chrome Mirror</option>
+          <option>Liquid Metal</option>
+          <option>Glow in the Dark</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="dropdown-container">
+      <div class="dropdown-header" onclick="toggleDropdown(this)">
+        Finish <span class="dropdown-arrow">▼</span>
+      </div>
+      <div class="dropdown-content">
+        <select id="finish">
+          <option value="">None</option>
+          <option>Ultra matte</option>
+          <option>Glossy</option>
+          <option>Vinyl smooth</option>
+          <option>Pearlescent</option>
+          <option>Holographic</option>
+          <option>Glitter</option>
+          <option>Iridescent oil-slick</option>
+          <option>Transparent resin</option>
+          <option>Splatter-paint</option>
+          <option>Gold leaf</option>
+          <option>Platinum-plated</option>
+          <option>Textured flocked/fur</option>
+          <option>Chrome</option>
+          <option>Flocked velvet</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="dropdown-container">
+      <div class="dropdown-header" onclick="toggleDropdown(this)">
+        Poses & Interactions <span class="dropdown-arrow">▼</span>
+      </div>
+      <div class="dropdown-content">
+        <select multiple id="poses" size="6">
+          <option value="">None</option>
+          <option>Family huddle/group hug</option>
+          <option>Walking together hand-in-hand</option>
+          <option>Sitting in a row</option>
+          <option>Playing/interacting with toys</option>
+          <option>Individual cool poses</option>
+          <option>Dancing together</option>
+          <option>Sharing accessories</option>
+          <option>Looking at phones/devices</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="dropdown-container">
+      <div class="dropdown-header" onclick="toggleDropdown(this)">
+        Streetwear & Accessories <span class="dropdown-arrow">▼</span>
+      </div>
+      <div class="dropdown-content">
+        <select multiple id="streetwear" size="6">
+          <option value="">None</option>
+          <option>Supreme Collab</option>
+          <option>Off-White Collab</option>
+          <option>Nike Swoosh</option>
+          <option>BAPE Camo</option>
+          <option>Oversize hoodie</option>
+          <option>Chunky sneakers</option>
+          <option>Snapback hat</option>
+          <option>Techwear harness</option>
+          <option>LED accessories</option>
+          <option>Cyber glasses</option>
+          <option>Bubble tea cups</option>
+          <option>Skateboard</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="dropdown-container">
+      <div class="dropdown-header" onclick="toggleDropdown(this)">
+        Scene/Environment <span class="dropdown-arrow">▼</span>
+      </div>
+      <div class="dropdown-content">
+        <select id="scene">
+          <option value="">None</option>
+          <option>Gallery white backdrop</option>
+          <option>Neon-lit city alley</option>
+          <option>Urban rooftop</option>
+          <option>Cozy living room</option>
+          <option>School playground</option>
+          <option>Fashion runway</option>
+          <option>Tokyo Harajuku street</option>
+          <option>Cyberpunk cityscape</option>
+          <option>Pastel dreamscape</option>
+          <option>Retro arcade</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="dropdown-container">
+      <div class="dropdown-header" onclick="toggleDropdown(this)">
+        Special Effects <span class="dropdown-arrow">▼</span>
+      </div>
+      <div class="dropdown-content">
+        <select multiple id="effects" size="4">
+          <option value="">None</option>
+          <option>Animated light trails</option>
+          <option>Neon glow effects</option>
+          <option>Holographic shimmer</option>
+          <option>Confetti burst</option>
+          <option>Crystal shards</option>
+          <option>Fog overlay</option>
+          <option>Rainbow gradients</option>
+          <option>Glitch effects</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="dropdown-container">
+      <div class="dropdown-header" onclick="toggleDropdown(this)">
+        Mood/Vibe <span class="dropdown-arrow">▼</span>
+      </div>
+      <div class="dropdown-content">
+        <select id="vibe">
+          <option value="">None</option>
+          <option>Playful & energetic</option>
+          <option>Chill & relaxed</option>
+          <option>Mysterious & moody</option>
+          <option>Futuristic & sleek</option>
+          <option>Nostalgic & retro</option>
+          <option>Bold & confident</option>
+          <option>Dreamy & ethereal</option>
+          <option>Edgy & rebellious</option>
+        </select>
+      </div>
+    </div>
+
+    <button id="smartRandomizeBtn">🎲 Ultra Smart Randomize</button>
+    <button id="copyPromptBtn">📋 Copy Prompt</button>
+  </div>
+  <div id="prompt-box"></div>
+  
+  <div style="max-width: 1030px; width: 96%; margin: 20px auto; background: rgba(255,255,255,0.95); border-radius: 21px; padding: 30px; box-shadow: 0 4px 21px rgba(79,60,122,0.10);">
+    <h3 style="color: #2c365a; margin-bottom: 20px; text-align: center;">🎯 How to Use This Generator</h3>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 25px;">
+      <div style="background: linear-gradient(135deg, #f8f9ff, #e8f4fd); padding: 20px; border-radius: 15px; border-left: 4px solid #6b73ff;">
+        <h4 style="color: #2c365a; margin-bottom: 10px;">🎲 Quick Start</h4>
+        <p style="color: #555; font-size: 14px; line-height: 1.5;">Click "Ultra Smart Randomize" to generate a complete, professionally crafted prompt instantly. The AI will create compatible combinations automatically.</p>
+      </div>
+      
+      <div style="background: linear-gradient(135deg, #fff8f0, #fef3e8); padding: 20px; border-radius: 15px; border-left: 4px solid #ff9500;">
+        <h4 style="color: #2c365a; margin-bottom: 10px;">🎨 Custom Design</h4>
+        <p style="color: #555; font-size: 14px; line-height: 1.5;">Click any dropdown header to expand and customize specific elements. Mix and match to create your unique collectible concept.</p>
+      </div>
+      
+      <div style="background: linear-gradient(135deg, #f0fff8, #e8fef3); padding: 20px; border-radius: 15px; border-left: 4px solid #00c851;">
+        <h4 style="color: #2c365a; margin-bottom: 10px;">📋 Export & Use</h4>
+        <p style="color: #555; font-size: 14px; line-height: 1.5;">Copy your generated prompt and paste it into AI art tools like Midjourney, DALL-E, or Stable Diffusion for professional results.</p>
+      </div>
+    </div>
+    
+    <div style="background: linear-gradient(45deg, #6b73ff15, #9c27b015); padding: 20px; border-radius: 15px; text-align: center;">
+      <h4 style="color: #2c365a; margin-bottom: 15px;">✨ Perfect For</h4>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px;">
+        <span style="background: white; padding: 8px 16px; border-radius: 20px; font-size: 13px; color: #555; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">Etsy Sellers</span>
+        <span style="background: white; padding: 8px 16px; border-radius: 20px; font-size: 13px; color: #555; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">Digital Artists</span>
+        <span style="background: white; padding: 8px 16px; border-radius: 20px; font-size: 13px; color: #555; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">Collectible Designers</span>
+        <span style="background: white; padding: 8px 16px; border-radius: 20px; font-size: 13px; color: #555; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">AI Art Enthusiasts</span>
+        <span style="background: white; padding: 8px 16px; border-radius: 20px; font-size: 13px; color: #555; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">Creative Professionals</span>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // Define character and theme sets with compatibility logic
+    const preset = {
+      characterGroup: ["Solo KAWS Style Figure", "Family Trio: Dad, Mum, Child", "School Boys Group", "School Girls Group", "KAWS + Compatible Cartoon Mascot Mix", "Streetwear Duo/Trio Collab Crew"],
+      kawsCharacters: ["KAWS Companion", "Chum Plush", "BFF Mini", "Dissected Toy", "Pop Mascot Hybrid", "Sad Companion", "Holiday Companion", "Metallic Companion"],
+      cartoonChars: ["Minimal Teddy Bear", "Bratz Doll Style", "Chibi Figure", "Groovy Streetwear Mascot", "Retro 80's Cartoon Style", "Urban Manga Mascot", "Pixel Art Style Figure", "Kawaii Animal Mascot"],
+      themes: ["Halloween Punk", "Christmas Classic", "Valentine Sweet", "Cyberpunk Neon", "Vaporwave Pastels", "Kawaii Cute", "Streetwise Urban", "Futuristic Minimalist"],
+      colorway: ["Cherry Red", "Candy Pink", "Sky Blue", "Silver Spectrum", "Butter Yellow", "Seafoam Green", "Classic Matte Black", "Warm Tan", "Moody Lilac", "Periwinkle", "Mixed Pastel", "Chrome Mirror", "Liquid Metal", "Glow in the Dark"],
+      finish: ["Ultra matte", "Glossy", "Vinyl smooth", "Pearlescent", "Holographic", "Glitter", "Iridescent oil-slick", "Transparent resin", "Splatter-paint", "Gold leaf", "Platinum-plated", "Textured flocked/fur", "Chrome", "Flocked velvet"],
+      poses: ["Family huddle/group hug", "Walking together hand-in-hand", "Sitting in a row", "Playing/interacting with toys", "Individual cool poses", "Dancing together", "Sharing accessories", "Looking at phones/devices"],
+      streetwear: ["Supreme Collab", "Off-White Collab", "Nike Swoosh", "BAPE Camo", "Oversize hoodie", "Chunky sneakers", "Snapback hat", "Techwear harness", "LED accessories", "Cyber glasses", "Bubble tea cups", "Skateboard"],
+      scene: ["Gallery white backdrop", "Neon-lit city alley", "Urban rooftop", "Cozy living room", "School playground", "Fashion runway", "Tokyo Harajuku street", "Cyberpunk cityscape", "Pastel dreamscape", "Retro arcade"],
+      effects: ["Animated light trails", "Neon glow effects", "Holographic shimmer", "Confetti burst", "Crystal shards", "Fog overlay", "Rainbow gradients", "Glitch effects"],
+      vibe: ["Playful & energetic", "Chill & relaxed", "Mysterious & moody", "Futuristic & sleek", "Nostalgic & retro", "Bold & confident", "Dreamy & ethereal", "Edgy & rebellious"]
+    };
+
+    // State management for all inputs
+    const state = {
+      characterGroup: document.getElementById('characterGroup'),
+      kawsCharacters: document.getElementById('kawsCharacters'),
+      cartoonChars: document.getElementById('cartoonChars'),
+      themes: document.getElementById('themes'),
+      colorway: document.getElementById('colorway'),
+      finish: document.getElementById('finish'),
+      poses: document.getElementById('poses'),
+      streetwear: document.getElementById('streetwear'),
+      scene: document.getElementById('scene'),
+      effects: document.getElementById('effects'),
+      vibe: document.getElementById('vibe'),
+      promptBox: document.getElementById('prompt-box'),
+    };
+
+    // Smart compatibility maps to avoid contradictions
+    const compatibility = {
+      themeColorMap: {
+        "Halloween Punk": ["Classic Matte Black", "Cherry Red", "Moody Lilac"],
+        "Christmas Classic": ["Cherry Red", "Seafoam Green", "Butter Yellow"],
+        "Valentine Sweet": ["Candy Pink", "Cherry Red", "Periwinkle"],
+        "Cyberpunk Neon": ["Liquid Metal", "Chrome Mirror", "Glow in the Dark"],
+        "Vaporwave Pastels": ["Mixed Pastel", "Candy Pink", "Sky Blue", "Periwinkle"],
+        "Kawaii Cute": ["Candy Pink", "Sky Blue", "Butter Yellow", "Mixed Pastel"],
+        "Streetwise Urban": ["Classic Matte Black", "Silver Spectrum", "Warm Tan"],
+        "Futuristic Minimalist": ["Chrome Mirror", "Silver Spectrum", "Classic Matte Black"]
+      },
+      groupCharacterMap: {
+        "Family Trio: Dad, Mum, Child": ["KAWS Companion", "BFF Mini", "Holiday Companion"],
+        "School Boys Group": ["Pop Mascot Hybrid", "Metallic Companion"],
+        "School Girls Group": ["Chum Plush", "BFF Mini", "Holiday Companion"],
+        "KAWS + Compatible Cartoon Mascot Mix": ["KAWS Companion", "Dissected Toy"]
+      },
+      themeSceneMap: {
+        "Halloween Punk": ["Neon-lit city alley", "Urban rooftop"],
+        "Christmas Classic": ["Cozy living room", "Gallery white backdrop"],
+        "Cyberpunk Neon": ["Cyberpunk cityscape", "Neon-lit city alley"],
+        "Vaporwave Pastels": ["Pastel dreamscape", "Retro arcade"],
+        "Kawaii Cute": ["Tokyo Harajuku street", "Pastel dreamscape"]
+      }
+    };
+
+    function buildPrompt() {
+      // Get selections from inputs
+      const group = state.characterGroup.value;
+      const kawsChars = Array.from(state.kawsCharacters.selectedOptions).map(o => o.value).filter(v => v !== "");
+      const cartoons = Array.from(state.cartoonChars.selectedOptions).map(o => o.value).filter(v => v !== "");
+      const themes = Array.from(state.themes.selectedOptions).map(o => o.value).filter(v => v !== "");
+      const colorway = state.colorway.value;
+      const finish = state.finish.value;
+      const poses = Array.from(state.poses.selectedOptions).map(o => o.value).filter(v => v !== "");
+      const streetwear = Array.from(state.streetwear.selectedOptions).map(o => o.value).filter(v => v !== "");
+      const scene = state.scene.value;
+      const effects = Array.from(state.effects.selectedOptions).map(o => o.value).filter(v => v !== "");
+      const vibe = state.vibe.value;
+
+      // Compose prompt string considering family/group, character blending, themes
+      let prompt = `Create a detailed, high-fashion KAWS-style collectible series featuring `;
+      if(group && group.includes('Family')){
+        prompt += `a family grouping ${group}, `;
+      } else if(group && group.includes('Group')){
+        prompt += `a dynamic ${group.toLowerCase()}, `;
+      } else if(group) {
+        prompt += `a solo collectible figure, `;
+      } else {
+        prompt += `a collectible figure, `;
+      }
+      if(kawsChars.length > 0){
+        prompt += `with KAWS-style characters such as ${kawsChars.join(', ')}, `;
+      }
+      if(cartoons.length > 0){
+        prompt += `blended with compatible cartoon characters like ${cartoons.join(', ')}, `;
+      }
+      if(themes.length > 0){
+        prompt += `set in ${themes.join(', ')} themes, `;
+      }
+      
+      if(colorway && finish) {
+        prompt += `featuring ${colorway} colorway with ${finish} finish. `;
+      } else if(colorway) {
+        prompt += `featuring ${colorway} colorway. `;
+      } else if(finish) {
+        prompt += `with ${finish} finish. `;
+      }
+      
+      if (poses.length > 0) {
+        prompt += `Poses include ${poses.join(', ')}. `;
+      }
+      
+      if (streetwear.length > 0) {
+        prompt += `Styled with ${streetwear.join(', ')}. `;
+      }
+      
+      if(scene && vibe) {
+        prompt += `Set in ${scene} environment with ${vibe} mood. `;
+      } else if(scene) {
+        prompt += `Set in ${scene} environment. `;
+      } else if(vibe) {
+        prompt += `With ${vibe} mood. `;
+      }
+      
+      if (effects.length > 0) {
+        prompt += `Enhanced with ${effects.join(', ')}. `;
+      }
+
+      prompt += `Rendered with ultra-glossy or hyper-matte finishes; highly detailed micro textures; streetwear-driven fashion from 2025; and set against edgy, cultural, or futuristic urban scenes. No text overlays or copyrighted characters; original mashups only for Etsy compliance. Perfect for collectors and online digital listings.`;
+
+      state.promptBox.textContent = prompt;
+    }
+    
+    function copyPrompt() {
+      navigator.clipboard.writeText(state.promptBox.textContent);
+      state.promptBox.style.background = "#c1ffe1";
+      setTimeout(() => state.promptBox.style.background = "#fffbe8", 400);
+    }
+    
+    function pick(arr, n) {
+      let s = [];
+      while (s.length < n) {
+        let v = arr[Math.floor(Math.random() * arr.length)];
+        if (!s.includes(v)) {
+          s.push(v);
+        }
+      }
+      return s;
+    }
+    
+    // Helper functions for smart randomization
+    function randomSelect(selectElem) {
+      let opts = selectElem.options;
+      selectElem.value = opts[Math.floor(Math.random() * opts.length)].value;
+    }
+    function randomMultiSelect(selectElem, count) {
+      let opts = Array.from(selectElem.options);
+      let selected = [];
+      while(selected.length < count && selected.length < opts.length){
+        let candidate = opts[Math.floor(Math.random() * opts.length)].value;
+        if(!selected.includes(candidate)) selected.push(candidate);
+      }
+      Array.from(selectElem.options).forEach(o => o.selected = selected.includes(o.value));
+    }
+
+    function smartRandomize() {
+      // Implement affinity-based random picking with weighted preferences
+      
+      // 1. Pick character group first to influence other choices
+      const selectedGroup = pick(preset.characterGroup, 1)[0];
+      state.characterGroup.value = selectedGroup;
+      
+      // 2. Pick theme and let it influence colors and scenes
+      const selectedThemes = pick(preset.themes, Math.floor(Math.random() * 2) + 1);
+      
+      // 3. Smart colorway selection based on theme
+      let compatibleColors = preset.colorway;
+      if (selectedThemes.length > 0 && compatibility.themeColorMap[selectedThemes[0]]) {
+        compatibleColors = compatibility.themeColorMap[selectedThemes[0]];
+      }
+      state.colorway.value = pick(compatibleColors, 1)[0];
+      
+      // 4. Smart scene selection based on theme
+      let compatibleScenes = preset.scene;
+      if (selectedThemes.length > 0 && compatibility.themeSceneMap[selectedThemes[0]]) {
+        compatibleScenes = compatibility.themeSceneMap[selectedThemes[0]];
+      }
+      state.scene.value = pick(compatibleScenes, 1)[0];
+      
+      // 5. Smart character selection based on group - if group is family, pick multiple cartoon characters matching family theme
+      let compatibleKaws = preset.kawsCharacters;
+      let cartoonCount = 2;
+      if (compatibility.groupCharacterMap[selectedGroup]) {
+        compatibleKaws = compatibility.groupCharacterMap[selectedGroup];
+      }
+      if (selectedGroup.includes('Family')) {
+        cartoonCount = 3; // More characters for family groups
+      }
+      
+      // 6. Set other single selects
+      state.finish.value = pick(preset.finish, 1)[0];
+      state.vibe.value = pick(preset.vibe, 1)[0];
+
+      // 7. Set multiple selects with smart quantities based on group type
+      const selKaws = pick(compatibleKaws, Math.floor(Math.random() * 2) + 1);
+      const selCartoon = pick(preset.cartoonChars, cartoonCount);
+      const selPoses = pick(preset.poses, Math.floor(Math.random() * 2) + 1);
+      const selStreetwear = pick(preset.streetwear, Math.floor(Math.random() * 3) + 2);
+      const selEffects = pick(preset.effects, Math.floor(Math.random() * 2) + 1);
+
+      // Apply selections to UI
+      Array.from(state.kawsCharacters.options).forEach(o => o.selected = selKaws.includes(o.value));
+      Array.from(state.cartoonChars.options).forEach(o => o.selected = selCartoon.includes(o.value));
+      Array.from(state.themes.options).forEach(o => o.selected = selectedThemes.includes(o.value));
+      Array.from(state.poses.options).forEach(o => o.selected = selPoses.includes(o.value));
+      Array.from(state.streetwear.options).forEach(o => o.selected = selStreetwear.includes(o.value));
+      Array.from(state.effects.options).forEach(o => o.selected = selEffects.includes(o.value));
+
+      buildPrompt();
+    }
+    
+    // Event listeners
+    document.querySelectorAll('#controls select, #controls input').forEach(el => {
+      el.addEventListener('change', buildPrompt);
+      el.addEventListener('input', buildPrompt);
+    });
+    
+    document.getElementById('smartRandomizeBtn').addEventListener('click', smartRandomize);
+    document.getElementById('copyPromptBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('copyPromptBtn');
+      const originalText = btn.textContent;
+      const originalBg = btn.style.background;
+      
+      try {
+        // Try modern clipboard API first
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(state.promptBox.textContent);
+        } else {
+          // Fallback method for older browsers or non-secure contexts
+          const textArea = document.createElement('textarea');
+          textArea.value = state.promptBox.textContent;
+          textArea.style.position = 'fixed';
+          textArea.style.left = '-999999px';
+          textArea.style.top = '-999999px';
+          document.body.appendChild(textArea);
+          textArea.focus();
+          textArea.select();
+          
+          const successful = document.execCommand('copy');
+          document.body.removeChild(textArea);
+          
+          if (!successful) {
+            throw new Error('Copy command failed');
+          }
+        }
+        
+        // Success feedback
+        btn.textContent = '✅ Copied!';
+        btn.style.background = 'linear-gradient(45deg, #00c851, #007e33)';
+        
+        // Flash the prompt box
+        state.promptBox.style.background = "#c1ffe1";
+        setTimeout(() => state.promptBox.style.background = "#fffbe8", 1000);
+        
+        // Reset button after 2 seconds
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.style.background = 'linear-gradient(45deg,#527aff,#a4398d)';
+        }, 2000);
+        
+      } catch (err) {
+        // Error feedback
+        btn.textContent = '❌ Failed';
+        btn.style.background = 'linear-gradient(45deg, #ff4444, #cc0000)';
+        
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.style.background = 'linear-gradient(45deg,#527aff,#a4398d)';
+        }, 2000);
+        
+        console.error('Copy failed:', err);
+      }
+    });
+    
+    // Toggle dropdown function
+    function toggleDropdown(header) {
+      const content = header.nextElementSibling;
+      const arrow = header.querySelector('.dropdown-arrow');
+      
+      if (content.classList.contains('expanded')) {
+        content.classList.remove('expanded');
+        arrow.classList.remove('expanded');
+      } else {
+        content.classList.add('expanded');
+        arrow.classList.add('expanded');
+      }
+    }
+    
+    // Initialize
+    smartRandomize();
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'989a20677574ab42',t:'MTc1OTYzODAyNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
